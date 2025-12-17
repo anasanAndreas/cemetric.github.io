@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema</title>
+
+  <style>
+    body {
+      margin: 0;
+      background-color: black;
+      color: #00ff00;
+      font-family: monospace;
+      font-size: 15px;
+      padding: 20px;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #terminal {
+      white-space: pre-wrap;
+    }
+
+    #progress {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #00ff00;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="terminal"></div>
+  <div id="progress">PROGRESSO: 0%</div>
+
+  <script>
+    const mensagens = [
+      "> Iniciando escaneamento de portas abertas...\n\n",
+      "> Impedindo vulnerabilidades no sistema...\n\n",
+      "> Estabelecendo conexão remota com o dispositivo...\n\n",
+      "> Garantindo a criptografia...\n\n",
+      "> Extraindo dados de autenticação...\n\n",
+      "> Descriptografando credenciais armazenadas...\n\n",
+      "> Interceptando tokens de acesso...\n\n",
+      "> ACESSO CONCEDIDO.\n\n",
+      "> PERMITINDO SEQUÊNCIA DA OPERAÇÃO.\n\n"
+    ];
+
+    const terminal = document.getElementById("terminal");
+    const progresso = document.getElementById("progress");
+
+    const textoCompleto = mensagens.join("");
+    let i = 0;
+
+    function digitarTexto() {
+      if (i < textoCompleto.length) {
+        terminal.textContent += textoCompleto[i];
+        i++;
+
+        const porcentagem = Math.floor((i / textoCompleto.length) * 100);
+        progresso.textContent = `PROGRESSO: ${porcentagem}%`;
+
+        setTimeout(digitarTexto, 25);
+      } else {
+        // espera 1 segundo e redireciona
+        setTimeout(() => {
+          window.location.href = "CEMETRIC.html";
+        }, 1000);
+      }
+    }
+
+    digitarTexto();
+  </script>
+</body>
+</html>
